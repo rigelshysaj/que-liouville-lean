@@ -1,0 +1,1051 @@
+Local verification of the one-half Liouville lower bound
+
+The standalone source and kernel replay both exited successfully.
+81,806 source lines, 145 direct Mathlib imports and 15 theorem targets.
+0 compilation errors and 143 warnings. See section 3 for diagnostics.
+The targets use only propext, Classical.choice and Quot.sound.
+Main declaration  QUE.Main.half at line 81745. See README.md for scope.
+
+Lean (version 4.33.1, x86_64-w64-windows-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+Dependency revisions at verification
+  mathlib  0df444a360eaa60ab8c11dca51a86af692955474
+  plausible  b7eb3304aeae834b12dda98993a37f6a41f6f0bb
+  LeanSearchClient  5f4d51b81cbd3f6b32b156bfad9056621a040404
+  importGraph  16f02aa7642864af59f1ff0e384a015994db9118
+  proofwidgets  4be2e3d5087eeb272cf5a8853b8f9dd025ef5957
+  aesop  3448c0bcc5ce01b2d1546e483ec3620e32df3d0e
+  Qq  92c15be17b7caf78c2ad767ec40f89052d908d81
+  batteries  4488d40d070b9700d4d5a6aa342f0d40c31b2a2d
+  Cli  6130a47896ce867c6a4a55373441e59e565bad0f
+
+SHA-256 of the published files other than this log
+aab3a49b99004c1e7151a12638fc90f075e288f49f0242274930705d8497e3b5  QUE.lean
+1a90e9bab548ba4fe2b18507a699c6f6dd93a953d152ef842756178662a968b2  Replay.lean
+a0ada3782cd088719516bbfdf37b9e7032230e211bf424b85d952ee650c51091  lean-toolchain
+2c9116b3caa134391b2a98e83ca3231babb8f92f953c3595bbc2cfea8868032f  lakefile.toml
+92a9c911efc729251850e79ba606dd954b7919cdf9e66f63cd6995f46396c103  lake-manifest.json
+e301a71377108b7dd857485db487cbd362399e455fca30a9777ffcc8c94484af  README.md
+087714b06d12a888b2c267e43dcded020422f96c64aacd731d86d4f8940e09f2  STATEMENTS.md
+918060eba83e57d63e295d9736624a42c7e27b9905f095f13cc08e979eb0438b  .gitignore
+fe9d9887115bc1e5f951ef3eaeeadea748bae6ca4e28be3a89dbeed62f59b8ba  .gitattributes
+
+SHA-256 of the local intermediate module, omitted from this repository
+5849b36ce6fe73a5d868a1523149840ec6b8ed428f0f10cf5ef23ceb971385b9  QUE.olean
+
+The recorded commands use paths in the original development workspace.
+The additional Lean search path contained only the Lake dependency libraries.
+See README.md for the equivalent commands from this repository root.
+
+1. Standalone source compilation
+Started UTC  2026-12-17T20:58:29+00:00
+Elapsed seconds  3434.9
+Exit code  0
+Command  lean -j2 -DElab.async=false -DautoImplicit=false -DrelaxedAutoImplicit=false -R output/lean/QUE -o tmp/que-work/review/run1/QUE.olean output/lean/QUE/QUE.lean
+
+'QUE.Main.half' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QUE.Main.phase' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QUE.Main.exists_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QUE.Main.base' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QUE.Main.reversing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QUE.Surface.Flip.weyl_limit_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QUE.Surface.Flip.weyl_limit_half' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QUE.Surface.local_weyl_lower_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QUE.Surface.semiclassical_dominates' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QUE.Surface.semiclassical_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QUE.Surface.phase_threshold' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QUE.Surface.phase_liminf' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QUE.Surface.Flip.mass_threshold' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QUE.Surface.Flip.scalar_mass_lower_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QUE.Verification.scalar_mass_lower_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+QUE.Main.half.{u_1} {Γ : Subgroup QUE.Hyperbolic.SL} [DiscreteTopology ↥Γ] [CompactSpace (QUE.Hyperbolic.SL ⧸ Γ)]
+  (hΓ : -1 ∈ Γ) {I : Type u_1} [Fintype I] (P : QUE.Surface.Canonical.BaseCharts I Γ (QUE.Surface.area Γ))
+  (ψ : ℕ → QUE.Surface.Eigenform Γ (QUE.Surface.area Γ))
+  (hhigh : Filter.Tendsto (fun n => (ψ n).eigenvalue) Filter.atTop Filter.atTop)
+  (μ : MeasureTheory.ProbabilityMeasure (QUE.Hyperbolic.SL ⧸ Γ)) (hμ : QUE.Surface.LocalWeylLimit P ψ id μ) :
+  (1 / 2) • QUE.Surface.liouville Γ ≤ ↑μ
+QUE.Main.base {Γ : Subgroup QUE.Hyperbolic.SL} [DiscreteTopology ↥Γ] [CompactSpace (QUE.Hyperbolic.SL ⧸ Γ)]
+  (hΓ : -1 ∈ Γ) (ψ : ℕ → QUE.Surface.Eigenform Γ (QUE.Surface.area Γ))
+  (hhigh : Filter.Tendsto (fun n => (ψ n).eigenvalue) Filter.atTop Filter.atTop) (a : C(QUE.Surface.Base Γ, ℝ))
+  (ha : ∀ (x : QUE.Surface.Base Γ), 0 ≤ a x) :
+  (∫ (x : QUE.Surface.Base Γ), a x ∂QUE.Surface.area Γ) / 2 ≤
+    Filter.liminf (fun n => ∫ (x : QUE.Surface.Base Γ), a x * ‖(ψ n).base x‖ ^ 2 ∂QUE.Surface.area Γ) Filter.atTop
+QUE.Main.reversing {Γ : Subgroup QUE.Hyperbolic.SL} [DiscreteTopology ↥Γ] [CompactSpace (QUE.Hyperbolic.SL ⧸ Γ)]
+  (hΓ : -1 ∈ Γ) (D : QUE.Surface.Flip Γ) (ψ : ℕ → D.Eigen)
+  (hhigh : Filter.Tendsto (fun n => (ψ n).eigenvalue) Filter.atTop Filter.atTop)
+  (μ : MeasureTheory.ProbabilityMeasure D.Bundle) (hμ : D.WeylLimit ψ id μ) : (1 / 2) • D.frameMeasure ≤ ↑μ
+
+2. Lean kernel replay in a fresh environment
+Started UTC  2026-12-17T21:56:32+00:00
+Elapsed seconds  646.6
+Exit code  0
+Command  lean -j2 --run output/lean/QUE/Replay.lean tmp/que-work/review/run1/QUE.olean
+
+Reading 147 permitted direct imports
+Module declarations 15606, theorems 9547, unsafe or partial 3
+Kernel accepted QUE.Main.half
+Kernel accepted QUE.Main.phase
+Kernel accepted QUE.Main.exists_limit
+Kernel accepted QUE.Main.base
+Kernel accepted QUE.Main.reversing
+Kernel accepted QUE.Surface.Flip.weyl_limit_exists
+Kernel accepted QUE.Surface.Flip.weyl_limit_half
+Kernel accepted QUE.Surface.local_weyl_lower_bound
+Kernel accepted QUE.Surface.semiclassical_dominates
+Kernel accepted QUE.Surface.semiclassical_exists
+Kernel accepted QUE.Surface.phase_threshold
+Kernel accepted QUE.Surface.phase_liminf
+Kernel accepted QUE.Surface.Flip.mass_threshold
+Kernel accepted QUE.Surface.Flip.scalar_mass_lower_bound
+Kernel accepted QUE.Verification.scalar_mass_lower_bound
+Dependency graph has 76389 constants
+Axioms of the targets together: [Quot.sound, Classical.choice, propext]
+Replay complete
+
+3. Compiler diagnostics before the axiom checks
+
+output/lean/QUE/QUE.lean:10672:13: warning: This simp argument is unused:
+  Function.comp_apply
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Complex.norm_real, Real.norm_eq_abs, sq_abs]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+output/lean/QUE/QUE.lean:45607:21: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+output/lean/QUE/QUE.lean:45607:21: warning: Unused tactic linter: `ring` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+output/lean/QUE/QUE.lean:45626:21: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+output/lean/QUE/QUE.lean:45626:21: warning: Unused tactic linter: `ring` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+output/lean/QUE/QUE.lean:46987:22: warning: This simp argument is unused:
+  Real.inner_apply
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [Packets.angle, mul_comm]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+output/lean/QUE/QUE.lean:48760:0: warning: automatically included section variable(s) unused in theorem `QUE.Surface.Packets.System.total`:
+  [CompleteSpace H]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [CompleteSpace H] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+output/lean/QUE/QUE.lean:49414:6: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+output/lean/QUE/QUE.lean:49414:6: warning: Unused tactic linter: `exact abs_nonneg _` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+output/lean/QUE/QUE.lean:49857:0: warning: automatically included section variable(s) unused in theorem `QUE.Surface.Canonical.Coordinates.flow_add`:
+  [MeasurableSpace Z]
+  [CompactSpace Z]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [MeasurableSpace Z] [CompactSpace Z] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+output/lean/QUE/QUE.lean:50062:0: warning: automatically included section variable(s) unused in theorem `QUE.Surface.Canonical.Coordinates.tangent_bound`:
+  [MeasurableSpace I]
+  [MeasurableSpace Z]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [MeasurableSpace I] [MeasurableSpace Z] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+output/lean/QUE/QUE.lean:50137:0: warning: automatically included section variable(s) unused in theorem `QUE.Surface.Canonical.Coordinates.time_bound`:
+  [SecondCountableTopology ↥Line]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [SecondCountableTopology ↥Line] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+output/lean/QUE/QUE.lean:50236:0: warning: automatically included section variable(s) unused in theorem `QUE.Surface.Canonical.Coordinates.SmoothWindow.fixed`:
+  [CompactSpace Z]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [CompactSpace Z] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+output/lean/QUE/QUE.lean:50247:0: warning: automatically included section variable(s) unused in theorem `QUE.Surface.Canonical.Coordinates.PlaneWindow.fixed`:
+  [CompactSpace Z]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [CompactSpace Z] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+output/lean/QUE/QUE.lean:50636:0: warning: automatically included section variable(s) unused in theorem `QUE.Surface.Canonical.Orbit.scaled`:
+  [CompactSpace (SL ⧸ Γ)]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [CompactSpace (SL ⧸ Γ)] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+output/lean/QUE/QUE.lean:51143:0: warning: automatically included section variable(s) unused in theorem `QUE.Surface.Canonical.BaseCharts.position_ae`:
+  [IsProbabilityMeasure m]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [IsProbabilityMeasure m] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+output/lean/QUE/QUE.lean:55786:0: warning: automatically included section variable(s) unused in theorem `QUE.Surface.PacketKernel.scaled_oscillation`:
+  [FiniteDimensional ℝ D]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [FiniteDimensional ℝ D] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+output/lean/QUE/QUE.lean:55985:0: warning: automatically included section variable(s) unused in theorem `QUE.Surface.Packets.Split.inverse_preserving`:
+  [FiniteDimensional ℝ D]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [FiniteDimensional ℝ D] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+output/lean/QUE/QUE.lean:56383:0: warning: automatically included section variable(s) unused in theorem `QUE.Surface.Canonical.BaseCharts.wave_norm`:
+  [MeasurableSpace (SL ⧸ Γ)]
+  [BorelSpace (SL ⧸ Γ)]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [MeasurableSpace (SL ⧸ Γ)] [BorelSpace (SL ⧸ Γ)] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+output/lean/QUE/QUE.lean:57432:0: warning: automatically included section variable(s) unused in theorem `QUE.Surface.Canonical.Local.Weight.value`:
+  [CompactSpace (Base Γ)]
+  [BorelSpace (Base Γ)]
+  [IsProbabilityMeasure m]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [CompactSpace (Base Γ)] [BorelSpace (Base Γ)] [IsProbabilityMeasure m] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+output/lean/QUE/QUE.lean:60821:0: warning: automatically included section variable(s) unused in theorem `QUE.QM.Observation.Beams.Split.byKey`:
+  [DecidableEq n]
+  [DecidableEq J]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq n] [DecidableEq J] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+output/lean/QUE/QUE.lean:60893:0: warning: automatically included section variable(s) unused in theorem `QUE.QM.Observation.Beams.vector_mass`:
+  [DecidableEq n]
+  [DecidableEq J]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq n] [DecidableEq J] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+output/lean/QUE/QUE.lean:60933:0: warning: automatically included section variable(s) unused in theorem `QUE.QM.Observation.Beams.realize`:
+  [DecidableEq n]
+  [DecidableEq J]
+  [Fintype C]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq n] [DecidableEq J] [Fintype C] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+output/lean/QUE/QUE.lean:61042:0: warning: automatically included section variable(s) unused in theorem `QUE.QM.Observation.Display.full_error`:
+  [DecidableEq n]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq n] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+output/lean/QUE/QUE.lean:61048:0: warning: automatically included section variable(s) unused in theorem `QUE.QM.Observation.Display.visible_error`:
+  [DecidableEq n]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq n] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+output/lean/QUE/QUE.lean:61206:0: warning: automatically included section variable(s) unused in theorem `QUE.QM.Observation.Matching.at_left`:
+  [DecidableEq n]
+  [Fintype C]
+  [DecidableEq I]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq n] [Fintype C] [DecidableEq I] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+output/lean/QUE/QUE.lean:61210:0: warning: automatically included section variable(s) unused in theorem `QUE.QM.Observation.Matching.at_right`:
+  [DecidableEq n]
+  [Fintype C]
+  [DecidableEq J]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq n] [Fintype C] [DecidableEq J] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+output/lean/QUE/QUE.lean:61220:0: warning: automatically included section variable(s) unused in theorem `QUE.QM.Observation.Matching.one`:
+  [DecidableEq I]
+  [DecidableEq J]
+  [Nonempty I]
+  [Nonempty J]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq I] [DecidableEq J] [Nonempty I] [Nonempty J] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+output/lean/QUE/QUE.lean:61224:0: warning: automatically included section variable(s) unused in theorem `QUE.QM.Observation.Matching.two`:
+  [DecidableEq I]
+  [DecidableEq J]
+  [Nonempty I]
+  [Nonempty J]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq I] [DecidableEq J] [Nonempty I] [Nonempty J] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+output/lean/QUE/QUE.lean:61312:0: warning: automatically included section variable(s) unused in theorem `QUE.QM.Observation.Beams.Pairing.agree`:
+  [DecidableEq n]
+  [Fintype L]
+  [Fintype N]
+  [Fintype I]
+  [Fintype J]
+  [DecidableEq I]
+  [DecidableEq J]
+  [Nonempty I]
+  [Nonempty J]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq
+  n] [Fintype
+  L] [Fintype N] [Fintype I] [Fintype J] [DecidableEq I] [DecidableEq J] [Nonempty I] [Nonempty J] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+output/lean/QUE/QUE.lean:61528:0: warning: automatically included section variable(s) unused in theorem `QUE.Hyperbolic.Box.Atlas.Gauges.Step.arrived_ae`:
+  [Nonempty (B.FineKey F Q N)]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Nonempty (B.FineKey F Q N)] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+output/lean/QUE/QUE.lean:61684:0: warning: automatically included section variable(s) unused in theorem `QUE.Hyperbolic.Box.Atlas.Gauges.Step.Prior.Hit.restore_true`:
+  [DecidableEq F]
+  [Nonempty (B.FineKey F Q N)]
+  [Nonempty (B.Lifts L U)]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq F] [Nonempty (B.FineKey F Q N)] [Nonempty (B.Lifts L U)] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+output/lean/QUE/QUE.lean:61699:0: warning: automatically included section variable(s) unused in theorem `QUE.Hyperbolic.Box.Atlas.Gauges.Step.Prior.Hit.decoded`:
+  [DecidableEq F]
+  [Nonempty F]
+  [Nonempty (B.FineKey F Q N)]
+  [Nonempty (B.Lifts L U)]
+  [Nonempty (B.Lifts (L.travel ℓ) U)]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq
+  F] [Nonempty
+  F] [Nonempty (B.FineKey F Q N)] [Nonempty (B.Lifts L U)] [Nonempty (B.Lifts (L.travel ℓ) U)] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+output/lean/QUE/QUE.lean:61891:0: warning: automatically included section variable(s) unused in theorem `QUE.Hyperbolic.Box.Atlas.Gauges.Step.Prior.Hit.reference`:
+  [DecidableEq F]
+  [Nonempty (B.FineKey F Q N)]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq F] [Nonempty (B.FineKey F Q N)] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+output/lean/QUE/QUE.lean:62226:0: warning: automatically included section variable(s) unused in theorem `QUE.Hyperbolic.Box.Atlas.Gauges.Step.Prior.right_size`:
+  [Nonempty F]
+  [Nonempty (B.FineKey F Q N)]
+  [Nonempty (B.Lifts L U)]
+  [Nonempty (B.Lifts (L.travel ℓ) U)]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Nonempty
+  F] [Nonempty (B.FineKey F Q N)] [Nonempty (B.Lifts L U)] [Nonempty (B.Lifts (L.travel ℓ) U)] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+output/lean/QUE/QUE.lean:62680:0: warning: automatically included section variable(s) unused in theorem `QUE.Surface.Canonical.Coordinates.global_bound_window`:
+  [CompactSpace Z]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [CompactSpace Z] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+output/lean/QUE/QUE.lean:62723:0: warning: automatically included section variable(s) unused in theorem `QUE.Surface.Packets.Spectrum.compact`:
+  [InnerProductSpace ℝ D]
+  [FiniteDimensional ℝ D]
+  [MeasurableSpace D]
+  [BorelSpace D]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [InnerProductSpace ℝ D] [FiniteDimensional ℝ D] [MeasurableSpace D] [BorelSpace D] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+output/lean/QUE/QUE.lean:62728:0: warning: automatically included section variable(s) unused in theorem `QUE.Surface.Packets.Spectrum.smooth`:
+  [FiniteDimensional ℝ D]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [FiniteDimensional ℝ D] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+output/lean/QUE/QUE.lean:62982:0: warning: automatically included section variable(s) unused in theorem `QUE.Surface.Packets.Split.step_xy`:
+  [FiniteDimensional ℝ D]
+  [MeasurableSpace D]
+  [BorelSpace D]
+  [FiniteDimensional ℝ X]
+  [MeasurableSpace X]
+  [BorelSpace X]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [FiniteDimensional ℝ
+  D] [MeasurableSpace D] [BorelSpace D] [FiniteDimensional ℝ X] [MeasurableSpace X] [BorelSpace X] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+output/lean/QUE/QUE.lean:62987:0: warning: automatically included section variable(s) unused in theorem `QUE.Surface.Packets.Split.step_continuous`:
+  [FiniteDimensional ℝ D]
+  [MeasurableSpace D]
+  [BorelSpace D]
+  [FiniteDimensional ℝ X]
+  [MeasurableSpace X]
+  [BorelSpace X]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [FiniteDimensional ℝ
+  D] [MeasurableSpace D] [BorelSpace D] [FiniteDimensional ℝ X] [MeasurableSpace X] [BorelSpace X] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+output/lean/QUE/QUE.lean:62991:0: warning: automatically included section variable(s) unused in theorem `QUE.Surface.Packets.Split.step_norm`:
+  [FiniteDimensional ℝ D]
+  [MeasurableSpace D]
+  [BorelSpace D]
+  [FiniteDimensional ℝ X]
+  [MeasurableSpace X]
+  [BorelSpace X]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [FiniteDimensional ℝ
+  D] [MeasurableSpace D] [BorelSpace D] [FiniteDimensional ℝ X] [MeasurableSpace X] [BorelSpace X] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+output/lean/QUE/QUE.lean:62997:0: warning: automatically included section variable(s) unused in theorem `QUE.Surface.Packets.Split.mode_norm`:
+  [FiniteDimensional ℝ D]
+  [MeasurableSpace D]
+  [BorelSpace D]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [FiniteDimensional ℝ D] [MeasurableSpace D] [BorelSpace D] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+output/lean/QUE/QUE.lean:63008:0: warning: automatically included section variable(s) unused in theorem `QUE.Surface.Packets.Split.mode_ae`:
+  [FiniteDimensional ℝ D]
+  [MeasurableSpace D]
+  [BorelSpace D]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [FiniteDimensional ℝ D] [MeasurableSpace D] [BorelSpace D] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+output/lean/QUE/QUE.lean:63048:26: warning: `ContinuousLinearMap.smul_apply` has been deprecated: Use `smul_apply` instead
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.smul_apply` to `smul_apply x`).
+output/lean/QUE/QUE.lean:63057:24: warning: `ContinuousLinearMap.smul_apply` has been deprecated: Use `smul_apply` instead
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.smul_apply` to `smul_apply x`).
+output/lean/QUE/QUE.lean:63278:0: warning: automatically included section variable(s) unused in theorem `QUE.Surface.Packets.Split.continuous_slice`:
+  [MeasurableSpace D]
+  [BorelSpace D]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [MeasurableSpace D] [BorelSpace D] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+output/lean/QUE/QUE.lean:63395:19: warning: This simp argument is unused:
+  Prod.fst
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [angle, Prod.snd, neg_smul, sub_neg_eq_add, inner_add_right, inner_neg_left, real_inner_smul_right,
+    real_inner_smul_left]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+output/lean/QUE/QUE.lean:63395:28: warning: This simp argument is unused:
+  Prod.snd
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [angle, Prod.fst, neg_smul, sub_neg_eq_add, inner_add_right, inner_neg_left, real_inner_smul_right,
+    real_inner_smul_left]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+output/lean/QUE/QUE.lean:63512:0: warning: automatically included section variable(s) unused in theorem `QUE.Surface.Packets.Split.bracket_skew`:
+  [FiniteDimensional ℝ X]
+  [MeasurableSpace D]
+  [BorelSpace D]
+  [MeasurableSpace X]
+  [BorelSpace X]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [FiniteDimensional ℝ X] [MeasurableSpace D] [BorelSpace D] [MeasurableSpace X] [BorelSpace X] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+output/lean/QUE/QUE.lean:65608:0: warning: automatically included section variable(s) unused in theorem `QUE.Surface.Canonical.BaseCharts.Masks.fast_local`:
+  [BorelSpace (Base Γ)]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [BorelSpace (Base Γ)] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+output/lean/QUE/QUE.lean:65615:0: warning: automatically included section variable(s) unused in theorem `QUE.Surface.Canonical.BaseCharts.Masks.slow_local`:
+  [BorelSpace (Base Γ)]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [BorelSpace (Base Γ)] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+output/lean/QUE/QUE.lean:65622:0: warning: automatically included section variable(s) unused in theorem `QUE.Surface.Canonical.BaseCharts.Masks.surrounds`:
+  [BorelSpace (Base Γ)]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [BorelSpace (Base Γ)] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+output/lean/QUE/QUE.lean:66128:0: warning: automatically included section variable(s) unused in theorem `QUE.Surface.Canonical.BaseCharts.DominatedLimits.liminf`:
+  [IsProbabilityMeasure M]
+  [SMulInvariantMeasure SL (SL ⧸ Γ) M]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [IsProbabilityMeasure M] [SMulInvariantMeasure SL (SL ⧸ Γ) M] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+output/lean/QUE/QUE.lean:66242:14: warning: This simp argument is unused:
+  hx
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [h0]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+output/lean/QUE/QUE.lean:66243:14: warning: This simp argument is unused:
+  hx
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [hz _ (he h0)]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+output/lean/QUE/QUE.lean:66758:0: warning: automatically included section variable(s) unused in theorem `QUE.Surface.Packets.Split.dual_rotate`:
+  [FiniteDimensional ℝ X]
+  [MeasurableSpace D]
+  [BorelSpace D]
+  [MeasurableSpace X]
+  [BorelSpace X]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [FiniteDimensional ℝ X] [MeasurableSpace D] [BorelSpace D] [MeasurableSpace X] [BorelSpace X] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+output/lean/QUE/QUE.lean:66761:0: warning: automatically included section variable(s) unused in theorem `QUE.Surface.Packets.Split.bracket_regular`:
+  [FiniteDimensional ℝ X]
+  [MeasurableSpace D]
+  [BorelSpace D]
+  [MeasurableSpace X]
+  [BorelSpace X]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [FiniteDimensional ℝ X] [MeasurableSpace D] [BorelSpace D] [MeasurableSpace X] [BorelSpace X] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+output/lean/QUE/QUE.lean:66792:0: warning: automatically included section variable(s) unused in theorem `QUE.Surface.Packets.Split.bracket_support_left`:
+  [FiniteDimensional ℝ X]
+  [MeasurableSpace D]
+  [BorelSpace D]
+  [MeasurableSpace X]
+  [BorelSpace X]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [FiniteDimensional ℝ X] [MeasurableSpace D] [BorelSpace D] [MeasurableSpace X] [BorelSpace X] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+output/lean/QUE/QUE.lean:66836:0: warning: automatically included section variable(s) unused in theorem `QUE.Surface.Packets.Split.measurable_strip`:
+  [FiniteDimensional ℝ X]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [FiniteDimensional ℝ X] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+output/lean/QUE/QUE.lean:66882:0: warning: automatically included section variable(s) unused in theorem `QUE.Surface.Packets.Split.strip_local`:
+  [FiniteDimensional ℝ D]
+  [MeasurableSpace D]
+  [BorelSpace D]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [FiniteDimensional ℝ D] [MeasurableSpace D] [BorelSpace D] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+output/lean/QUE/QUE.lean:66922:0: warning: automatically included section variable(s) unused in theorem `QUE.Surface.Packets.Spectrum.dilate_compact`:
+  [FiniteDimensional ℝ D]
+  [MeasurableSpace D]
+  [BorelSpace D]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [FiniteDimensional ℝ D] [MeasurableSpace D] [BorelSpace D] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+output/lean/QUE/QUE.lean:66950:45: warning: Variable name `hA` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hA
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+output/lean/QUE/QUE.lean:67042:0: warning: automatically included section variable(s) unused in theorem `QUE.Surface.Packets.Split.momentum_le`:
+  [FiniteDimensional ℝ D]
+  [MeasurableSpace D]
+  [BorelSpace D]
+  [FiniteDimensional ℝ X]
+  [MeasurableSpace X]
+  [BorelSpace X]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [FiniteDimensional ℝ
+  D] [MeasurableSpace D] [BorelSpace D] [FiniteDimensional ℝ X] [MeasurableSpace X] [BorelSpace X] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+output/lean/QUE/QUE.lean:67097:6: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+output/lean/QUE/QUE.lean:67097:6: warning: Unused tactic linter: `ring` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+output/lean/QUE/QUE.lean:67264:0: warning: automatically included section variable(s) unused in theorem `QUE.Surface.Canonical.BaseCharts.Masks.divided_identity`:
+  [BorelSpace (Base Γ)]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [BorelSpace (Base Γ)] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+output/lean/QUE/QUE.lean:67270:0: warning: automatically included section variable(s) unused in theorem `QUE.Surface.Canonical.BaseCharts.Masks.divided_local`:
+  [BorelSpace (Base Γ)]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [BorelSpace (Base Γ)] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+output/lean/QUE/QUE.lean:67298:0: warning: automatically included section variable(s) unused in theorem `QUE.Surface.Canonical.BaseCharts.Masks.divided_support`:
+  [BorelSpace (Base Γ)]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [BorelSpace (Base Γ)] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+output/lean/QUE/QUE.lean:67323:0: warning: automatically included section variable(s) unused in theorem `QUE.Surface.Canonical.BaseCharts.Masks.bridge_local`:
+  [BorelSpace (Base Γ)]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [BorelSpace (Base Γ)] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+output/lean/QUE/QUE.lean:67463:0: warning: automatically included section variable(s) unused in theorem `QUE.Surface.Canonical.BaseCharts.Masks.slow_symmetric`:
+  [CompactSpace (SL ⧸ Γ)]
+  [MeasurableSpace (SL ⧸ Γ)]
+  [BorelSpace (SL ⧸ Γ)]
+  [BorelSpace (Base Γ)]
+  [MeasurableSpace I]
+  [Fintype I]
+  [MeasurableSingletonClass I]
+  [IsProbabilityMeasure m]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [CompactSpace
+  (SL ⧸
+    Γ)] [MeasurableSpace
+  (SL ⧸
+    Γ)] [BorelSpace
+  (SL ⧸
+    Γ)] [BorelSpace
+  (Base Γ)] [MeasurableSpace I] [Fintype I] [MeasurableSingletonClass I] [IsProbabilityMeasure m] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+output/lean/QUE/QUE.lean:67464:6: warning: Variable name `i` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _i
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+output/lean/QUE/QUE.lean:67626:0: warning: automatically included section variable(s) unused in theorem `QUE.Surface.Canonical.BaseCharts.Masks.CrossBound.cross`:
+  [CompactSpace (SL ⧸ Γ)]
+  [IsProbabilityMeasure m]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [CompactSpace (SL ⧸ Γ)] [IsProbabilityMeasure m] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+output/lean/QUE/QUE.lean:68585:20: warning: `ContinuousLinearMap.sub_apply` has been deprecated: Use `sub_apply` instead
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.sub_apply` to `sub_apply x`).
+output/lean/QUE/QUE.lean:68585:50: warning: `ContinuousLinearMap.smul_apply` has been deprecated: Use `smul_apply` instead
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.smul_apply` to `smul_apply x`).
+output/lean/QUE/QUE.lean:68801:13: warning: `ContinuousLinearMap.add_apply` has been deprecated: Use `add_apply` instead
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.add_apply` to `add_apply x`).
+output/lean/QUE/QUE.lean:68801:43: warning: `ContinuousLinearMap.sub_apply` has been deprecated: Use `sub_apply` instead
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.sub_apply` to `sub_apply x`).
+output/lean/QUE/QUE.lean:68884:19: warning: This simp argument is unused:
+  Nat.succ_eq_add_one
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Nat.cast_add, Nat.cast_one]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+output/lean/QUE/QUE.lean:68993:0: warning: automatically included section variable(s) unused in theorem `QUE.Surface.Packets.Spectrum.derivand_norm`:
+  [FiniteDimensional ℝ D]
+  [MeasurableSpace D]
+  [BorelSpace D]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [FiniteDimensional ℝ D] [MeasurableSpace D] [BorelSpace D] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+output/lean/QUE/QUE.lean:69000:0: warning: automatically included section variable(s) unused in theorem `QUE.Surface.Packets.Spectrum.char_derivative`:
+  [FiniteDimensional ℝ D]
+  [MeasurableSpace D]
+  [BorelSpace D]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [FiniteDimensional ℝ D] [MeasurableSpace D] [BorelSpace D] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+output/lean/QUE/QUE.lean:69166:0: warning: automatically included section variable(s) unused in theorem `QUE.Surface.Packets.Split.baseDensity_int`:
+  [FiniteDimensional ℝ X]
+  [MeasurableSpace X]
+  [BorelSpace X]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [FiniteDimensional ℝ X] [MeasurableSpace X] [BorelSpace X] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+output/lean/QUE/QUE.lean:69183:0: warning: automatically included section variable(s) unused in theorem `QUE.Surface.Packets.Split.displace_left`:
+  [FiniteDimensional ℝ D]
+  [MeasurableSpace D]
+  [BorelSpace D]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [FiniteDimensional ℝ D] [MeasurableSpace D] [BorelSpace D] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+output/lean/QUE/QUE.lean:69191:0: warning: automatically included section variable(s) unused in theorem `QUE.Surface.Packets.Split.bimotion_angle`:
+  [FiniteDimensional ℝ D]
+  [MeasurableSpace D]
+  [BorelSpace D]
+  [FiniteDimensional ℝ X]
+  [MeasurableSpace X]
+  [BorelSpace X]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [FiniteDimensional ℝ
+  D] [MeasurableSpace D] [BorelSpace D] [FiniteDimensional ℝ X] [MeasurableSpace X] [BorelSpace X] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+output/lean/QUE/QUE.lean:69274:0: warning: automatically included section variable(s) unused in theorem `QUE.Surface.Packets.Split.halfstep_add`:
+  [FiniteDimensional ℝ D]
+  [MeasurableSpace D]
+  [BorelSpace D]
+  [FiniteDimensional ℝ X]
+  [MeasurableSpace X]
+  [BorelSpace X]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [FiniteDimensional ℝ
+  D] [MeasurableSpace D] [BorelSpace D] [FiniteDimensional ℝ X] [MeasurableSpace X] [BorelSpace X] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+output/lean/QUE/QUE.lean:69283:0: warning: automatically included section variable(s) unused in theorem `QUE.Surface.Packets.Split.halfmode_norm`:
+  [FiniteDimensional ℝ D]
+  [MeasurableSpace D]
+  [BorelSpace D]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [FiniteDimensional ℝ D] [MeasurableSpace D] [BorelSpace D] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+output/lean/QUE/QUE.lean:69359:0: warning: automatically included section variable(s) unused in theorem `QUE.Surface.Packets.System.Expansion.sub`:
+  [CompleteSpace H]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [CompleteSpace H] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+output/lean/QUE/QUE.lean:69367:0: warning: automatically included section variable(s) unused in theorem `QUE.Surface.Packets.System.Expansion.scale`:
+  [CompleteSpace H]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [CompleteSpace H] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+output/lean/QUE/QUE.lean:69374:0: warning: automatically included section variable(s) unused in theorem `QUE.Surface.Packets.System.Expansion.congr`:
+  [CompleteSpace H]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [CompleteSpace H] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+output/lean/QUE/QUE.lean:69457:0: warning: automatically included section variable(s) unused in theorem `QUE.Surface.Packets.Split.direct_paired`:
+  [MeasurableSpace D]
+  [BorelSpace D]
+  [FiniteDimensional ℝ X]
+  [MeasurableSpace X]
+  [BorelSpace X]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [MeasurableSpace D] [BorelSpace D] [FiniteDimensional ℝ X] [MeasurableSpace X] [BorelSpace X] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+output/lean/QUE/QUE.lean:70452:0: warning: automatically included section variable(s) unused in theorem `QUE.Surface.Canonical.Amplitude.mean_hasDeriv`:
+  [CompleteSpace E]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [CompleteSpace E] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+output/lean/QUE/QUE.lean:70496:0: warning: automatically included section variable(s) unused in theorem `QUE.Surface.Canonical.Amplitude.slope_identity`:
+  [FiniteDimensional ℝ D]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [FiniteDimensional ℝ D] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+output/lean/QUE/QUE.lean:72927:0: warning: automatically included section variable(s) unused in theorem `QUE.Surface.Canonical.BaseCharts.Masks.smooth_symbol`:
+  [IsProbabilityMeasure m]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [IsProbabilityMeasure m] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+output/lean/QUE/QUE.lean:72946:0: warning: automatically included section variable(s) unused in theorem `QUE.Surface.Canonical.BaseCharts.Masks.region_compact`:
+  [CompactSpace (SL ⧸ Γ)]
+  [MeasurableSpace (SL ⧸ Γ)]
+  [BorelSpace (SL ⧸ Γ)]
+  [BorelSpace (Base Γ)]
+  [MeasurableSpace I]
+  [MeasurableSingletonClass I]
+  [IsProbabilityMeasure m]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [CompactSpace
+  (SL ⧸
+    Γ)] [MeasurableSpace
+  (SL ⧸
+    Γ)] [BorelSpace
+  (SL ⧸
+    Γ)] [BorelSpace (Base Γ)] [MeasurableSpace I] [MeasurableSingletonClass I] [IsProbabilityMeasure m] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+output/lean/QUE/QUE.lean:72949:0: warning: automatically included section variable(s) unused in theorem `QUE.Surface.Canonical.BaseCharts.Masks.symbol_support`:
+  [CompactSpace (SL ⧸ Γ)]
+  [IsProbabilityMeasure m]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [CompactSpace (SL ⧸ Γ)] [IsProbabilityMeasure m] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+output/lean/QUE/QUE.lean:73024:8: warning: `ContinuousLinearMap.sub_apply` has been deprecated: Use `sub_apply` instead
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.sub_apply` to `sub_apply x`).
+output/lean/QUE/QUE.lean:73024:38: warning: `ContinuousLinearMap.smul_apply` has been deprecated: Use `smul_apply` instead
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.smul_apply` to `smul_apply x`).
+output/lean/QUE/QUE.lean:73341:27: warning: Variable name `hp` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hp
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+output/lean/QUE/QUE.lean:73476:0: warning: automatically included section variable(s) unused in theorem `QUE.Surface.Canonical.BaseCharts.Masks.energy_derivative`:
+  [BorelSpace (Base Γ)]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [BorelSpace (Base Γ)] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+output/lean/QUE/QUE.lean:73529:0: warning: automatically included section variable(s) unused in theorem `QUE.Surface.Canonical.BaseCharts.Masks.test_smooth`:
+  [BorelSpace (Base Γ)]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [BorelSpace (Base Γ)] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+output/lean/QUE/QUE.lean:73545:0: warning: automatically included section variable(s) unused in theorem `QUE.Surface.Canonical.BaseCharts.Masks.ray_constant`:
+  [BorelSpace (Base Γ)]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [BorelSpace (Base Γ)] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+output/lean/QUE/QUE.lean:73567:0: warning: automatically included section variable(s) unused in theorem `QUE.Surface.Canonical.BaseCharts.Masks.in_annulus`:
+  [BorelSpace (Base Γ)]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [BorelSpace (Base Γ)] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+output/lean/QUE/QUE.lean:73726:0: warning: automatically included section variable(s) unused in theorem `QUE.Surface.Canonical.BaseCharts.Masks.error_support`:
+  [BorelSpace (Base Γ)]
+  [CompactSpace (SL ⧸ Γ)]
+  [Finite I]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [BorelSpace (Base Γ)] [CompactSpace (SL ⧸ Γ)] [Finite I] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+output/lean/QUE/QUE.lean:73792:0: warning: automatically included section variable(s) unused in theorem `QUE.Surface.Canonical.BaseCharts.Masks.test_window`:
+  [BorelSpace (Base Γ)]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [BorelSpace (Base Γ)] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+output/lean/QUE/QUE.lean:73880:31: warning: `ContinuousLinearMap.sub_apply` has been deprecated: Use `sub_apply` instead
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.sub_apply` to `sub_apply x`).
+output/lean/QUE/QUE.lean:73880:61: warning: `ContinuousLinearMap.smul_apply` has been deprecated: Use `smul_apply` instead
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.smul_apply` to `smul_apply x`).
+output/lean/QUE/QUE.lean:74060:2: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+output/lean/QUE/QUE.lean:74064:2: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+output/lean/QUE/QUE.lean:75145:22: warning: `ContinuousLinearMap.add_apply` has been deprecated: Use `add_apply` instead
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.add_apply` to `add_apply x`).
+output/lean/QUE/QUE.lean:75341:4: warning: `ContinuousLinearMap.add_apply` has been deprecated: Use `add_apply` instead
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.add_apply` to `add_apply x`).
+output/lean/QUE/QUE.lean:75346:24: warning: Variable name `hC` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hC
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+output/lean/QUE/QUE.lean:75434:13: warning: `ContinuousLinearMap.add_apply` has been deprecated: Use `add_apply` instead
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.add_apply` to `add_apply x`).
+output/lean/QUE/QUE.lean:75434:43: warning: `ContinuousLinearMap.smul_apply` has been deprecated: Use `smul_apply` instead
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.smul_apply` to `smul_apply x`).
+output/lean/QUE/QUE.lean:75445:29: warning: `EuclideanSpace.single_apply` has been deprecated: Use `PiLp.single_apply` instead
+
+Note: The updated constant has a different type:
+  ∀ (p : ENNReal) (𝕜 : Type u_1) {ι : Type u_2} [inst : DecidableEq ι] [inst_1 : Zero 𝕜] (i : ι) (a : 𝕜) (j : ι),
+    (PiLp.single p i a).ofLp j = if j = i then a else 0
+instead of
+  ∀ {ι : Type u_1} {𝕜 : Type u_3} [inst : RCLike 𝕜] [inst_1 : DecidableEq ι] (i : ι) (a : 𝕜) (j : ι),
+    (EuclideanSpace.single i a).ofLp j = if j = i then a else 0
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.single_apply` to `PiLp.single_apply x`).
+output/lean/QUE/QUE.lean:75445:29: warning: `EuclideanSpace.single_apply` has been deprecated: Use `PiLp.single_apply` instead
+
+Note: The updated constant has a different type:
+  ∀ (p : ENNReal) (𝕜 : Type u_1) {ι : Type u_2} [inst : DecidableEq ι] [inst_1 : Zero 𝕜] (i : ι) (a : 𝕜) (j : ι),
+    (PiLp.single p i a).ofLp j = if j = i then a else 0
+instead of
+  ∀ {ι : Type u_1} {𝕜 : Type u_3} [inst : RCLike 𝕜] [inst_1 : DecidableEq ι] (i : ι) (a : 𝕜) (j : ι),
+    (EuclideanSpace.single i a).ofLp j = if j = i then a else 0
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.single_apply` to `PiLp.single_apply x`).
+output/lean/QUE/QUE.lean:75445:29: warning: This simp argument is unused:
+  EuclideanSpace.single_apply
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [axis]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+output/lean/QUE/QUE.lean:75456:5: warning: Ambiguous namespace `Factor`: it is interpreted as `_root_.QUE.Surface.Canonical.Polynomial.Factor` because this `open` occurs inside `namespace QUE.Surface.Canonical.Polynomial`, while `_root_.QUE.Surface.Factor` is silently not opened. Specify the namespace unambiguously, e.g. `_root_.QUE.Surface.Canonical.Polynomial.Factor`. The warning can sometimes also be addressed by moving the `open` outside of the surrounding `namespace`.
+
+Note: This linter can be disabled with `set_option linter.ambiguousOpen false`
+output/lean/QUE/QUE.lean:75539:43: warning: `EuclideanSpace.single_apply` has been deprecated: Use `PiLp.single_apply` instead
+
+Note: The updated constant has a different type:
+  ∀ (p : ENNReal) (𝕜 : Type u_1) {ι : Type u_2} [inst : DecidableEq ι] [inst_1 : Zero 𝕜] (i : ι) (a : 𝕜) (j : ι),
+    (PiLp.single p i a).ofLp j = if j = i then a else 0
+instead of
+  ∀ {ι : Type u_1} {𝕜 : Type u_3} [inst : RCLike 𝕜] [inst_1 : DecidableEq ι] (i : ι) (a : 𝕜) (j : ι),
+    (EuclideanSpace.single i a).ofLp j = if j = i then a else 0
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.single_apply` to `PiLp.single_apply x`).
+output/lean/QUE/QUE.lean:75539:43: warning: This simp argument is unused:
+  EuclideanSpace.single_apply
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [height_height, momentum_height, axis]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+output/lean/QUE/QUE.lean:75540:2: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+output/lean/QUE/QUE.lean:75572:33: warning: `EuclideanSpace.single_apply` has been deprecated: Use `PiLp.single_apply` instead
+
+Note: The updated constant has a different type:
+  ∀ (p : ENNReal) (𝕜 : Type u_1) {ι : Type u_2} [inst : DecidableEq ι] [inst_1 : Zero 𝕜] (i : ι) (a : 𝕜) (j : ι),
+    (PiLp.single p i a).ofLp j = if j = i then a else 0
+instead of
+  ∀ {ι : Type u_1} {𝕜 : Type u_3} [inst : RCLike 𝕜] [inst_1 : DecidableEq ι] (i : ι) (a : 𝕜) (j : ι),
+    (EuclideanSpace.single i a).ofLp j = if j = i then a else 0
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.single_apply` to `PiLp.single_apply x`).
+output/lean/QUE/QUE.lean:75574:2: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+output/lean/QUE/QUE.lean:75645:4: warning: `ContinuousLinearMap.sub_apply` has been deprecated: Use `sub_apply` instead
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.sub_apply` to `sub_apply x`).
+output/lean/QUE/QUE.lean:75645:34: warning: `ContinuousLinearMap.add_apply` has been deprecated: Use `add_apply` instead
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.add_apply` to `add_apply x`).
+output/lean/QUE/QUE.lean:75645:64: warning: `ContinuousLinearMap.add_apply` has been deprecated: Use `add_apply` instead
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.add_apply` to `add_apply x`).
+output/lean/QUE/QUE.lean:78052:2: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+output/lean/QUE/QUE.lean:78055:2: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+output/lean/QUE/QUE.lean:78071:6: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+output/lean/QUE/QUE.lean:78071:6: warning: Unused tactic linter: `ring` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+output/lean/QUE/QUE.lean:78209:0: warning: automatically included section variable(s) unused in theorem `QUE.Surface.Canonical.BaseCharts.expectation_physical`:
+  [MeasurableSpace (SL ⧸ Γ)]
+  [BorelSpace (SL ⧸ Γ)]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [MeasurableSpace (SL ⧸ Γ)] [BorelSpace (SL ⧸ Γ)] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+output/lean/QUE/QUE.lean:78396:0: warning: automatically included section variable(s) unused in theorem `QUE.Surface.Canonical.BaseCharts.extension_integrable`:
+  [Fintype I]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype I] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+output/lean/QUE/QUE.lean:78509:0: warning: automatically included section variable(s) unused in theorem `QUE.Surface.Canonical.BaseCharts.shellValue_real`:
+  [MeasurableSpace (SL ⧸ Γ)]
+  [BorelSpace (SL ⧸ Γ)]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [MeasurableSpace (SL ⧸ Γ)] [BorelSpace (SL ⧸ Γ)] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+output/lean/QUE/QUE.lean:78692:0: warning: automatically included section variable(s) unused in theorem `QUE.Surface.Canonical.Amplitude.upper_ratio`:
+  [BorelSpace (Base Γ)]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [BorelSpace (Base Γ)] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+output/lean/QUE/QUE.lean:78699:0: warning: automatically included section variable(s) unused in theorem `QUE.Surface.Canonical.Amplitude.Family.radius`:
+  [BorelSpace (Base Γ)]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [BorelSpace (Base Γ)] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+output/lean/QUE/QUE.lean:78820:0: warning: automatically included section variable(s) unused in theorem `QUE.Surface.Canonical.BaseCharts.radial_family`:
+  [BorelSpace (Base Γ)]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [BorelSpace (Base Γ)] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+output/lean/QUE/QUE.lean:78927:0: warning: automatically included section variable(s) unused in theorem `QUE.Surface.Canonical.BaseCharts.Masks.crossBound`:
+  [IsProbabilityMeasure m]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [IsProbabilityMeasure m] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+output/lean/QUE/QUE.lean:79299:0: warning: automatically included section variable(s) unused in theorem `QUE.Surface.Canonical.BaseCharts.measured_scalar`:
+  [MeasurableSpace (SL ⧸ Γ)]
+  [BorelSpace (SL ⧸ Γ)]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [MeasurableSpace (SL ⧸ Γ)] [BorelSpace (SL ⧸ Γ)] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+output/lean/QUE/QUE.lean:79310:0: warning: automatically included section variable(s) unused in theorem `QUE.Surface.Canonical.BaseCharts.Masks.joined_commutator`:
+  [CompactSpace (SL ⧸ Γ)]
+  [IsProbabilityMeasure m]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [CompactSpace (SL ⧸ Γ)] [IsProbabilityMeasure m] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+output/lean/QUE/QUE.lean:79449:0: warning: automatically included section variable(s) unused in theorem `QUE.Surface.Canonical.BaseCharts.portrait_iff_of_gap`:
+  [DiscreteTopology ↥Γ]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DiscreteTopology ↥Γ] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+output/lean/QUE/QUE.lean:80124:0: warning: automatically included section variable(s) unused in theorem `QUE.Surface.liftBase_invariant`:
+  [MeasurableSpace (Base Γ)]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [MeasurableSpace (Base Γ)] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+output/lean/QUE/QUE.lean:80142:0: warning: automatically included section variable(s) unused in theorem `QUE.Surface.lift_restrict`:
+  [MeasurableSpace (Base Γ)]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [MeasurableSpace (Base Γ)] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`

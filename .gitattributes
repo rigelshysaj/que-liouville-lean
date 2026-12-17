@@ -1,0 +1,10 @@
+# Preserve the exact source bytes and verification hashes on all platforms.
+/QUE.lean -text
+/Replay.lean -text
+/lakefile.toml -text
+/lean-toolchain -text
+/lake-manifest.json -text
+/*.md text eol=lf
+/*.txt text eol=lf
+/.gitignore text eol=lf
+/.gitattributes text eol=lf
